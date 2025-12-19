@@ -1,0 +1,463 @@
+/* ============================================
+   RESPONSIVE CSS - BRIZUELA AUTOMOTORES
+   ============================================ */
+
+/* Tablet styles */
+@media (max-width: 1024px) {
+    .carrito-layout {
+        flex-direction: column;
+    }
+
+    .carrito-sidebar {
+        border-left: none;
+        border-top: 1px solid #eee;
+        padding-left: 0;
+        padding-top: 30px;
+        width: 100%;
+    }
+
+    .carrito-acciones {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    /* Navbar responsive */
+    .navbar-container {
+        padding: 0 15px;
+        height: 60px;
+    }
+
+    .navbar-menu {
+        display: none;
+    }
+
+    .navbar-toggle {
+        display: flex;
+    }
+
+    .navbar-whatsapp {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1001;
+        width: 60px;
+        height: 60px;
+        padding: 0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        font-size: 0;
+        background: linear-gradient(135deg, #25d366, #128c7e);
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+        animation: whatsappPulse 2s infinite;
+        overflow: hidden;
+    }
+
+    .navbar-whatsapp:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+    }
+
+    .navbar-whatsapp svg {
+        width: 24px;
+        height: 24px;
+        filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+    }
+
+    /* Hero responsive */
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content h2 {
+        font-size: 20px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    /* Section responsive */
+    .section-title {
+        font-size: 28px;
+    }
+
+    /* Footer responsive */
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .footer-stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    /* Modal adjustments */
+    .modal-content {
+        width: 95%;
+        margin: 20px;
+        max-height: none;
+    }
+
+    /* Card adjustments */
+    .vehicle-card {
+        margin-bottom: 20px;
+    }
+
+    .vehicle-info {
+        padding: 15px;
+    }
+
+    .vehicle-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        padding: 12px;
+    }
+
+    /* Carrito adjustments */
+    .carrito-flotante-btn {
+        bottom: 90px;
+        right: 20px;
+        width: 55px;
+        height: 55px;
+    }
+
+    .carrito-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .carrito-item img {
+        width: 100%;
+        height: 120px;
+    }
+
+    .carrito-acciones {
+        flex-direction: column;
+    }
+
+    .whatsapp-btn-modal,
+    .limpiar-btn,
+    .cerrar-btn {
+        width: 100%;
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    /* Navbar adjustments */
+    .navbar-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .navbar-menu.active {
+        display: flex;
+    }
+
+    .navbar-menu .navbar-link {
+        color: var(--brizuela-primario);
+    }
+
+    .navbar-menu .navbar-link:hover,
+    .navbar-menu .navbar-link.active {
+        color: var(--brizuela-secundario);
+    }
+
+    .navbar-toggle {
+        display: flex !important;
+    }
+
+    /* Grid adjustments */
+    .catalog-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .testimonials-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Small mobile styles */
+@media (max-width: 480px) {
+    /* Further adjustments for very small screens */
+    .modal-content {
+        width: 98%;
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .catalog-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .vehicle-info {
+        padding: 12px;
+    }
+
+    .vehicle-title {
+        font-size: 16px;
+    }
+
+    .vehicle-price {
+        font-size: 18px;
+    }
+
+    .carrito-flotante-btn {
+        width: 50px;
+        height: 50px;
+    }
+
+    .carrito-contador {
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+        top: -6px;
+        right: -6px;
+    }
+
+    /* Footer adjustments */
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-section {
+        text-align: center;
+    }
+
+    /* Button adjustments */
+    .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero-btn-primary,
+    .hero-btn-secondary {
+        width: 100%;
+        padding: 15px;
+        font-size: 16px;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+    /* Minimal adjustments for very small devices */
+    .modal-content {
+        width: 100%;
+        margin: 5px;
+        border-radius: 4px;
+    }
+
+    .carrito-flotante-btn {
+        width: 45px;
+        height: 45px;
+        bottom: 10px;
+        right: 10px;
+    }
+}
+
+/* Print styles */
+@media print {
+    .carrito-flotante-btn,
+    .navbar,
+    .modal {
+        display: none !important;
+    }
+
+    body {
+        font-size: 12px;
+    }
+
+    .vehicle-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+
+/* High resolution displays */
+@media (min-width: 1200px) {
+    .catalog-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Carrito responsive styles */
+@media (max-width: 1024px) {
+    .carrito-layout {
+        flex-direction: column;
+    }
+
+    .carrito-contenido {
+        flex: none;
+        border-right: none;
+        border-bottom: 1px solid #e1e5e9;
+        max-height: 400px;
+    }
+
+    .carrito-comparacion {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .carrito-sidebar {
+        flex: none;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .modal#modal-carrito {
+        background-color: transparent;
+    }
+
+    .modal#modal-carrito .modal-content {
+        max-width: 95%;
+        border-radius: 12px;
+    }
+
+    .carrito-modal-header {
+        padding: 10px 15px;
+    }
+
+    .carrito-modal-title {
+        font-size: 18px;
+    }
+
+    .carrito-comparacion {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .carrito-item {
+        padding: 10px;
+    }
+
+    .carrito-item img {
+        height: 100px;
+    }
+
+    .carrito-item h4 {
+        font-size: 16px;
+    }
+
+    .carrito-item .precio {
+        font-size: 18px;
+    }
+
+    .comparacion-panel {
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .carrito-sidebar {
+        padding: 15px;
+    }
+
+    .carrito-acciones {
+        gap: 10px;
+    }
+
+    .whatsapp-btn-modal {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .carrito-modal-header {
+        padding: 12px 15px;
+    }
+
+    .carrito-modal-title {
+        font-size: 18px;
+    }
+
+    .carrito-contenido {
+        padding: 15px;
+        max-height: 300px;
+    }
+
+    .carrito-item {
+        padding: 12px;
+    }
+
+    .carrito-item h4 {
+        font-size: 16px;
+    }
+
+    .carrito-item .precio {
+        font-size: 18px;
+    }
+
+    .comparacion-panel {
+        padding: 15px;
+    }
+
+    .ventaja-item {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .carrito-sidebar {
+        padding: 15px;
+    }
+
+    .carrito-acciones {
+        gap: 10px;
+    }
+
+    .whatsapp-btn-modal,
+    .limpiar-btn,
+    .cerrar-btn {
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+}
+
+/* WhatsApp button pulse animation */
+@keyframes whatsappPulse {
+    0% {
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.7);
+    }
+    50% {
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4), 0 0 0 8px rgba(37, 211, 102, 0);
+    }
+    100% {
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+/* Add your responsive styles here */

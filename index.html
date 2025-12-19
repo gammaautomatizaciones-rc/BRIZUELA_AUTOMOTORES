@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRIZUELA AUTOMOTORES - Catálogo de Autos</title>
+    <link rel="stylesheet" href="page/css/main.css">
+    <link rel="stylesheet" href="page/css/cards.css">
+    <link rel="stylesheet" href="page/css/modals.css">
+    <link rel="stylesheet" href="page/css/modalDetalle.css">
+    <link rel="stylesheet" href="page/css/carrito.css">
+    <link rel="stylesheet" href="page/css/carritoMobile.css">
+    <link rel="stylesheet" href="page/css/responsive.css">
+</head>
+<body>
+    <!-- Pantalla de carga elegante -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-particles">
+            <div class="loading-particle"></div>
+            <div class="loading-particle"></div>
+            <div class="loading-particle"></div>
+            <div class="loading-particle"></div>
+            <div class="loading-particle"></div>
+            <div class="loading-particle"></div>
+            <div class="loading-particle"></div>
+            <div class="loading-particle"></div>
+            <div class="loading-particle"></div>
+        </div>
+        <div class="loading-content">
+            <img src="assets/logosinfondo.png" alt="BRIZUELA AUTOMOTORES" class="loading-logo">
+            <div class="loading-text">Cargando experiencia premium...</div>
+            <div class="loading-spinner-container">
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="loading-progress">
+                <div class="loading-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar Independiente -->
+    <nav id="navbar" class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <img src="assets/logosinfondo.png" alt="BRIZUELA AUTOMOTORES" class="navbar-logo">
+                <span class="navbar-title">BRIZUELA AUTOMOTORES</span>
+            </div>
+
+            <div class="navbar-menu" id="navbar-menu">
+                <a href="#hero" class="navbar-link active">Inicio</a>
+                <a href="#catalog" class="navbar-link">Catálogo</a>
+                <a href="#services" class="navbar-link">Servicios</a>
+                <a href="#about" class="navbar-link">Nosotros</a>
+                <a href="#testimonials" class="navbar-link">Testimonios</a>
+            </div>
+
+            <div class="navbar-actions">
+                <button class="navbar-whatsapp" onclick="abrirWhatsApp()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                    </svg>
+                    Contactar
+                </button>
+            </div>
+
+            <div class="navbar-toggle" id="navbar-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Botón flotante del carrito -->
+    <button id="abrir-carrito" style="position: fixed; bottom: 90px; right: 20px; width: 60px; height: 60px; background: linear-gradient(135deg, #8B1E1E 0%, #C81F25 100%); color: white; border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 50%; z-index: 9999; cursor: pointer; box-shadow: 0 4px 12px rgba(139, 30, 30, 0.4); transition: all 0.3s ease; font-size: 24px;">
+        🛒
+        <span id="carrito-contador" style="position: absolute; top: -8px; right: -8px; background: #C81F25; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; border: 2px solid white; transition: all 0.3s ease;">0</span>
+    </button>
+
+    <!-- Header solo con Hero -->
+    <header>
+        <section id="hero" class="hero-video-section">
+            <video autoplay muted loop class="header-video">
+                <source src="assets/video.mp4" type="video/mp4">
+                <!-- Fallback image if video doesn't load -->
+                <img src="assets/portada2.png" alt="BRIZUELA AUTOMOTORES - Portada" class="header-fallback">
+            </video>
+            <div class="hero-overlay">
+                <div class="hero-content">
+                    <h1>BRIZUELA AUTOMOTORES</h1>
+                    <h2>La Mejor Selección de Autos</h2>
+                    <p>Encuentra el vehículo perfecto para ti con nuestra amplia gama de autos certificados y garantizados.</p>
+                    <div class="hero-buttons">
+                        <a href="#catalog" class="hero-btn-primary">Ver Catálogo</a>
+                        <button class="hero-btn-secondary" onclick="abrirWhatsApp()">Contactar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <!-- CATALOG SECTION - UNIFICADO -->
+    <section id="catalog">
+        <div class="catalog-container">
+            <!-- FILTERS INTEGRADOS -->
+            <div class="filters-section">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label class="filter-label" for="marca">Marca</label>
+                        <select class="filter-select" id="marca">
+                            <option value="">Todas las marcas</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label" for="anio">Año mínimo</label>
+                        <select class="filter-select" id="anio">
+                            <option value="">Todos los años</option>
+                            <option value="2024">2024 en adelante</option>
+                            <option value="2023">2023 en adelante</option>
+                            <option value="2022">2022 en adelante</option>
+                            <option value="2021">2021 en adelante</option>
+                            <option value="2020">2020 en adelante</option>
+                            <option value="2019">2019 en adelante</option>
+                            <option value="2018">2018 en adelante</option>
+                            <option value="2015">2015 en adelante</option>
+                            <option value="2010">2010 en adelante</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label" for="precio">Precio máximo</label>
+                        <select class="filter-select" id="precio">
+                            <option value="">Sin límite</option>
+                            <option value="5000000">Hasta $5.000.000</option>
+                            <option value="7500000">Hasta $7.500.000</option>
+                            <option value="10000000">Hasta $10.000.000</option>
+                            <option value="15000000">Hasta $15.000.000</option>
+                            <option value="20000000">Hasta $20.000.000</option>
+                            <option value="25000000">Hasta $25.000.000</option>
+                            <option value="30000000">Hasta $30.000.000</option>
+                            <option value="40000000">Hasta $40.000.000</option>
+                            <option value="50000000">Hasta $50.000.000</option>
+                            <option value="75000000">Hasta $75.000.000</option>
+                            <option value="100000000">Hasta $100.000.000</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label" for="km">Km máximo</label>
+                        <select class="filter-select" id="km">
+                            <option value="">Sin límite</option>
+                            <option value="10000">Hasta 10.000 km</option>
+                            <option value="20000">Hasta 20.000 km</option>
+                            <option value="30000">Hasta 30.000 km</option>
+                            <option value="40000">Hasta 40.000 km</option>
+                            <option value="50000">Hasta 50.000 km</option>
+                            <option value="60000">Hasta 60.000 km</option>
+                            <option value="70000">Hasta 70.000 km</option>
+                            <option value="80000">Hasta 80.000 km</option>
+                            <option value="100000">Hasta 100.000 km</option>
+                            <option value="150000">Hasta 150.000 km</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATALOG GRID -->
+            <div class="catalog-grid" id="autos-container">
+                <!-- Cards se cargarán aquí -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Detalle -->
+    <div id="modal-detalle" class="modal" style="display: none;">
+        <!-- El contenido se genera dinámicamente por JavaScript -->
+    </div>
+
+    <!-- Modal Decisión -->
+    <div id="modal-decision" class="modal" style="display: none;">
+        <div class="modal-content decision-modal">
+            <div class="decision-header">
+                <div class="success-icon">✅</div>
+                <h2>¡Buena elección!</h2>
+                <p>El auto ha sido agregado a tu carrito de comparación</p>
+            </div>
+            <div class="decision-actions">
+                <button id="seguir-mirando" class="btn-secondary">Seguir mirando</button>
+                <button id="ir-carrito" class="btn-primary">Ver mi carrito</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Modal del Carrito Desktop -->
+    <div id="modal-carrito" class="modal" style="display: none;">
+        <div class="modal-content">
+            <!-- Header del modal -->
+            <div class="carrito-modal-header">
+                <h1 class="carrito-modal-title">Carrito de Comparación</h1>
+                <p class="carrito-modal-subtitle">Compara hasta 3 vehículos y solicita cotización</p>
+            </div>
+
+            <!-- Layout del carrito - 2 columnas -->
+            <div class="carrito-layout">
+                <!-- El contenido se genera dinámicamente por JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal del Carrito Mobile -->
+    <div id="modal-carrito-mobile" class="modal-mobile" style="display: none;">
+        <div class="carrito-mobile-overlay">
+            <div class="carrito-mobile-content">
+                <!-- Header mobile -->
+                <div class="carrito-mobile-header">
+                    <h1>Carrito de Comparación</h1>
+                    <button class="carrito-mobile-close" id="cerrar-carrito-mobile">✕</button>
+                </div>
+
+                <!-- Contenido mobile -->
+                <div class="carrito-mobile-body" id="carrito-mobile-body">
+                    <!-- El contenido se genera dinámicamente por JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal WhatsApp -->
+    <div id="modal-whatsapp" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close-btn" aria-label="Cerrar modal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <h3>Contactanos por WhatsApp</h3>
+            <input type="text" id="nombre" placeholder="Tu nombre">
+            <input type="tel" id="telefono" placeholder="Tu teléfono">
+            <button id="enviar-whatsapp">Enviar</button>
+        </div>
+    </div>
+
+    <!-- Modal de Advertencia -->
+    <div id="modal-advertencia" class="modal" style="display: none;">
+        <div class="modal-content advertencia-modal">
+            <div class="advertencia-header">
+                <div class="warning-icon">⚠️</div>
+                <h2>Selecciona un solo auto</h2>
+            </div>
+            <div class="advertencia-content">
+                <p>Para realizar una consulta detallada, por favor selecciona <strong>solo un auto</strong> del carrito.</p>
+                <p>Puedes remover autos innecesarios haciendo click en "Remover" en cada uno.</p>
+            </div>
+            <div class="advertencia-actions">
+                <button id="cerrar-advertencia" class="btn-primary">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+<!-- Modal de Confirmación Limpiar Carrito -->
+<div id="modal-confirmar-limpiar" class="modal" style="display: none;">
+    <div class="modal-content confirmacion-modal">
+        <div class="confirmacion-header">
+            <div class="warning-icon">🗑️</div>
+            <h2>¿Limpiar Carrito?</h2>
+        </div>
+        <div class="confirmacion-content">
+            <p>¿Estás seguro de que quieres <strong>limpiar el carrito de comparación</strong>?</p>
+            <p>Esta acción eliminará todos los autos agregados y no se puede deshacer.</p>
+        </div>
+        <div class="confirmacion-actions">
+            <button id="cancelar-limpiar" class="btn-secondary">Cancelar</button>
+            <button id="confirmar-limpiar" class="btn-danger">Sí, Limpiar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Límite de Carrito -->
+<div id="modal-limite-carrito" class="modal" style="display: none;">
+    <div class="modal-content limite-modal">
+        <div class="limite-header">
+            <div class="info-icon">ℹ️</div>
+            <h2>Límite de Comparación Alcanzado</h2>
+        </div>
+        <div class="limite-content">
+            <p>Ya has seleccionado el <strong>máximo de 3 vehículos</strong> para comparación.</p>
+            <p>Para agregar un nuevo vehículo, debes <strong>remover al menos uno</strong> del carrito actual.</p>
+            <div class="limite-suggestion">
+                <p><strong>Sugerencia:</strong> Ve al carrito y elimina un vehículo que ya no te interese comparar.</p>
+            </div>
+        </div>
+        <div class="limite-actions">
+            <button id="ir-al-carrito-limite" class="btn-primary">Ver Carrito</button>
+            <button id="cerrar-limite" class="btn-secondary">Entendido</button>
+        </div>
+    </div>
+</div>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+        <div class="section-header">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <p class="section-subtitle">Servicio integral para tu vehículo FIAT</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🛠️</div>
+                <h3 class="service-title">Reparaciones Especializadas</h3>
+                <p class="service-description">Técnicos certificados con equipos de última generación para cualquier reparación que necesite tu auto.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3 class="service-title">Inspección Técnica</h3>
+                <p class="service-description">Revisión completa de tu vehículo con reporte detallado de estado mecánico y recomendaciones.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3 class="service-title">Accesorios Originales</h3>
+                <p class="service-description">Personalización con calidad y autenticidad FIAT. Convierte tu auto en único con más funcionalidades.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="section-header">
+            <h2 class="section-title">Sobre BRIZUELA AUTOMOTORES</h2>
+            <p class="section-subtitle">Más de 20 años de experiencia en el mercado automotriz</p>
+        </div>
+
+        <div class="about-container">
+            <div class="about-content">
+                <p>Somos una empresa familiar con más de 20 años de experiencia en el mercado automotriz. Nuestra pasión por los autos y el compromiso con la calidad nos han convertido en referentes del sector.</p>
+                <p>Trabajamos exclusivamente con la marca FIAT, ofreciendo no solo venta de vehículos, sino también un servicio integral que incluye mantenimiento, reparaciones y asesoramiento personalizado.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Años de Experiencia</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Autos Vendidos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5000+</div>
+                        <div class="stat-label">Clientes Satisfechos</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-image">
+                <img src="assets/vendedores.png" alt="Nuestro equipo en BRIZUELA AUTOMOTORES">
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials">
+        <div class="section-header">
+            <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+            <p class="section-subtitle">La satisfacción de nuestros clientes es nuestro mejor aval</p>
+        </div>
+
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Excelente atención y calidad en los autos. Compré mi FIAT 500 y estoy encantado con el servicio post-venta. Profesionales en todo momento."</p>
+                <div class="testimonial-author">- Carlos Rodríguez</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Profesionales en todo momento. El mantenimiento de mi Toro fue impecable y a muy buen precio. Servicio de primera calidad."</p>
+                <div class="testimonial-author">- María González</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"La mejor concesionaria de la zona. Transparencia total y precios justos. Recomiendo 100% a BRIZUELA AUTOMOTORES."</p>
+                <div class="testimonial-author">- Juan Pérez</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-rating">⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"El vendedor fue muy detallista explicándome todas las características del auto. Me ayudó a elegir el FIAT perfecto para mis necesidades. Excelente proceso de compra."</p>
+                <div class="testimonial-author">- Ana López</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <div class="footer-container">
+            <!-- BRAND SECTION -->
+            <div class="footer-brand">
+                <img src="assets/logosinfondo.png" alt="BRIZUELA AUTOMOTORES" class="footer-logo">
+                <h3>BRIZUELA AUTOMOTORES</h3>
+                <p class="footer-description">Somos especialistas en FIAT con más de 20 años de experiencia ofreciendo la mejor calidad y servicio en el mercado automotriz.</p>
+
+                <div class="footer-stats">
+                    <div class="footer-stat">
+                        <div class="footer-stat-number">20+</div>
+                        <div class="footer-stat-label">Años</div>
+                    </div>
+                    <div class="footer-stat">
+                        <div class="footer-stat-number">1000+</div>
+                        <div class="footer-stat-label">Autos</div>
+                    </div>
+                </div>
+
+                <div class="footer-social">
+                    <a href="#" class="social-link">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="#" class="social-link">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.749.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.747-1.378 0 0-.599 2.282-.744 2.84-.282 1.084-1.064 2.456-1.549 3.235C9.584 23.815 10.77 24.001 12.017 24.001c6.624 0 11.99-5.367 11.99-12 0-6.62-5.366-11.987-11.99-11.987z"/></svg>
+                    </a>
+                    <a href="#" class="social-link">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul class="footer-links">
+                    <li><a href="#catalog">Catálogo</a></li>
+                    <li><a href="#services">Servicios</a></li>
+                    <li><a href="#about">Sobre Nosotros</a></li>
+                    <li><a href="#testimonials">Testimonios</a></li>
+                </ul>
+            </div>
+
+            <!-- SERVICES -->
+            <div class="footer-section">
+                <h4>Servicios</h4>
+                <ul class="footer-links">
+                    <li>Venta de Autos</li>
+                    <li>Mantenimiento</li>
+                    <li>Reparaciones</li>
+                    <li>Inspección Técnica</li>
+                    <li>Accesorios</li>
+                </ul>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <div class="footer-contact">
+                    <div class="footer-contact-item">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                        </svg>
+                        Calle Principal 123, Córdoba
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                        </svg>
+                        (0351) 456-7890
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                        </svg>
+                        info@brizuelaautomotores.com
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <p class="footer-copyright">&copy; 2024 <strong>BRIZUELA AUTOMOTORES</strong>. Todos los derechos reservados.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos de Servicio</a>
+                    <a href="#">Política de Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="page/config.js"></script>
+    <script src="page/vehicleActions.js"></script>
+    <script src="page/catalog.js"></script>
+    <script src="page/modalDetalle.js"></script>
+    <script src="page/carrito.js"></script>
+    <script src="page/carritoMobile.js"></script>
+
+    <script src="page/modalwhatsapp.js"></script>
+    <script src="page/animations.js"></script>
+    <script src="page/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+/* ============================================
+   MODAL DETALLE CSS - BRIZUELA AUTOMOTORES
+   ============================================ */
+
+/* Modal container */
+.modal-detalle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Modal content */
+.modal-detalle .modal-content {
+    background: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 1200px;
+    max-height: 90vh;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header del modal */
+.modal-detalle-header {
+    padding: 20px 30px;
+    border-bottom: 1px solid #e1e5e9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #8B1E1E 0%, #C81F25 100%);
+    color: white;
+}
+
+.modal-detalle-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.modal-close-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Body del modal */
+.modal-detalle-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Sección de imagen */
+.modal-imagen {
+    flex: 1;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    min-height: 400px;
+}
+
+.modal-imagen .carousel {
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+}
+
+.modal-imagen .carousel-container {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.modal-imagen .carousel-slide {
+    display: none;
+    width: 100%;
+}
+
+.modal-imagen .carousel-slide.active {
+    display: block;
+}
+
+.modal-imagen .carousel-slide img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    background-color: #f8f9fa;
+}
+
+/* Controles del carrusel - ABAJO Y CENTRADOS */
+.carousel-prev,
+.carousel-next {
+    position: absolute;
+    bottom: 15px;
+    background: rgba(139, 30, 30, 0.9);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.carousel-prev {
+    left: 50%;
+    transform: translateX(-60px); /* 20px de separación */
+}
+
+.carousel-next {
+    left: 50%;
+    transform: translateX(20px); /* 20px de separación */
+}
+
+.carousel-prev:hover,
+.carousel-next:hover {
+    background: #8B1E1E;
+    transform: translateX(-60px) scale(1.1); /* Mantener separación en hover */
+}
+
+.carousel-next:hover {
+    transform: translateX(20px) scale(1.1); /* Mantener separación en hover */
+}
+
+/* Indicadores del carrusel */
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.carousel-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.carousel-indicator.active {
+    background: #8B1E1E;
+}
+
+/* Sección de información */
+.modal-info {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    background: white;
+}
+
+/* Título del auto */
+.auto-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.auto-subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 8px; /* Mucho menos espacio */
+    font-weight: 500;
+}
+
+/* Precio destacado */
+.auto-price {
+    font-size: 24px; /* Más chico: de 32px a 24px */
+    font-weight: 700; /* Menos negrita: de 800 a 700 */
+    color: #8B1E1E;
+    margin-bottom: 20px; /* Menos margen inferior */
+    text-shadow: 0 1px 2px rgba(139, 30, 30, 0.2);
+}
+
+/* Detalles del auto */
+.auto-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #8B1E1E;
+    transition: all 0.3s ease;
+}
+
+.detail-row:hover {
+    background: #e9ecef;
+    transform: translateX(2px);
+}
+
+/* Filas pequeñas (50% más chicas) */
+.detail-row-small {
+    padding: 6px 8px !important; /* 50% menos que los 12px 16px normales */
+    font-size: 13px !important; /* Más pequeño */
+}
+
+.detail-row-small .detail-label {
+    font-size: 11px !important; /* Más pequeño */
+    letter-spacing: 0.3px !important; /* Menos espaciado */
+}
+
+.detail-row-small .detail-value {
+    font-size: 12px !important; /* Más pequeño */
+}
+
+/* Fila completa (ocupa toda la fila) */
+.detail-row-full {
+    grid-column: 1 / -1 !important; /* Ocupa toda la fila */
+    background: #f8f9fa !important;
+    border-left: 4px solid #8B1E1E !important; /* Rojo para descripción */
+    padding: 16px !important;
+}
+
+.detail-row-full .detail-label {
+    font-weight: 700 !important;
+    color: #8B1E1E !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+    font-size: 11px !important; /* Más chico que los demás */
+}
+
+.detail-row-full .detail-value {
+    line-height: 1.6 !important;
+    color: #495057 !important;
+    font-style: italic !important;
+}
+
+.detail-label {
+    font-weight: 600 !important;
+    color: #495057 !important;
+    font-size: 13px !important; /* Tamaño uniforme para todos */
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    font-family: inherit !important;
+    line-height: 1.2 !important;
+}
+
+.detail-value {
+    font-weight: 700;
+    color: #333;
+    font-size: 15px;
+}
+
+.detail-value.precio {
+    color: #28a745;
+    font-size: 18px;
+}
+
+/* Acciones del modal */
+.modal-acciones {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    padding: 20px 30px;
+    border-top: 1px solid #e1e5e9;
+    background: #f8f9fa;
+}
+
+.btn-agregar-carrito {
+    background: linear-gradient(135deg, #8B1E1E 0%, #C81F25 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(139, 30, 30, 0.3);
+}
+
+.btn-agregar-carrito:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(139, 30, 30, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: #6c757d;
+    border: 2px solid #6c757d;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #6c757d;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .modal-detalle .modal-content {
+        max-width: 95%;
+        max-height: 95vh;
+    }
+
+    .modal-detalle-body {
+        flex-direction: column;
+    }
+
+    .modal-imagen {
+        flex: none;
+        min-height: 300px;
+        padding: 20px;
+    }
+
+    .modal-imagen .carousel-slide img {
+        height: 280px;
+    }
+
+    .modal-info {
+        flex: 1;
+        padding: 20px;
+    }
+
+    .auto-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .modal-detalle {
+        padding: 10px;
+    }
+
+    .modal-detalle .modal-content {
+        max-width: 100%;
+        border-radius: 12px;
+    }
+
+    .modal-detalle-header {
+        padding: 15px 20px;
+    }
+
+    .modal-detalle-title {
+        font-size: 20px;
+    }
+
+    .modal-imagen {
+        padding: 15px;
+        min-height: 250px;
+    }
+
+    .modal-imagen .carousel-slide img {
+        height: 220px;
+    }
+
+    .modal-info {
+        padding: 15px;
+    }
+
+    .auto-title {
+        font-size: 24px;
+    }
+
+    .auto-price {
+        font-size: 22px; /* Más chico en tablet */
+    }
+
+    .modal-acciones {
+        padding: 15px 20px;
+        flex-direction: column;
+    }
+
+    .btn-agregar-carrito,
+    .btn-secondary {
+        width: 100%;
+        padding: 14px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-detalle-header {
+        padding: 12px 15px;
+    }
+
+    .modal-detalle-title {
+        font-size: 18px;
+    }
+
+    .modal-imagen {
+        padding: 10px;
+        min-height: 200px;
+    }
+
+    .modal-imagen .carousel-slide img {
+        height: 180px;
+    }
+
+    .modal-info {
+        padding: 12px;
+    }
+
+    .auto-title {
+        font-size: 20px;
+    }
+
+    .auto-price {
+        font-size: 20px; /* Más chico en móvil */
+    }
+
+    .detail-row {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .modal-acciones {
+        padding: 12px 15px;
+    }
+}
+
+/* ============================================
+   ANIMACIONES Y EFECTOS
+   ============================================ */
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-detalle .modal-content {
+    animation: modalSlideIn 0.4s ease-out;
+}
+
+/* Efectos de carga para imágenes */
+.carousel-slide img {
+    opacity: 1; /* Asegurar que siempre sean completamente visibles */
+}
+
+/* Hover effects mejorados */
+.detail-row {
+    cursor: default;
+}
+
+.detail-row:hover .detail-label {
+    color: #8B1E1E;
+}
+
+/* Botones con ripple effect */
+.btn-agregar-carrito:active,
+.btn-secondary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Focus states para accesibilidad */
+.btn-agregar-carrito:focus,
+.btn-secondary:focus,
+.modal-close-btn:focus {
+    outline: 2px solid #8B1E1E;
+    outline-offset: 2px;
+}

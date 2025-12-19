@@ -1,0 +1,351 @@
+{
+  "Toyota": [
+    "4Runner", "86", "Allex", "Allion", "Alphard", "Auris", "Avalon", "Avanza",
+    "Aygo", "bZ4X", "C-HR", "Camry", "Celica", "Corolla", "Corolla Cross",
+    "Corona", "Cressida", "Crown", "Echo", "Etios", "FJ Cruiser", "Fortuner",
+    "GR86", "Grand Highlander", "Highlander", "Hilux", "Land Cruiser", "Matrix",
+    "Mirai", "MR2", "Paseo", "Pickup", "Previa", "Prius", "RAV4", "Rush",
+    "Sequoia", "Sienna", "Solara", "Starlet", "Supra", "SW4", "Tacoma", "Tercel",
+    "Tundra", "Venza", "Verso", "Yaris", "Yaris Cross", "Agya", "Altezza", "Aristo",
+    "Aurion", "Avensis", "Axio", "Belta", "Blade", "Blizzard", "Brevis", "Budge",
+    "Caldina", "Calya", "Camroad", "Carina", "Cast", "Celica Supra", "Century",
+    "Chaser", "Classic", "Comfort", "Condor", "Corolla Axio", "Corolla Fielder",
+    "Corolla Rumion", "Corolla Spacio", "Corona EXiV", "Cresta", "Cruiser", "Curren",
+    "Cynos", "Duet", "Dyna", "Estima", "Estima Lucida", "Estima T", "FCHV", "Field",
+    "Fj Cruiser Prado", "Fortuner Legender", "Funcargo", "Gaia", "Glanza", "Granvia",
+    "Harrier", "Hiace", "Highlander Hybrid", "Hilux Revo", "Hilux Vigo", "Innova",
+    "Innova Crysta", "Innova Zenith", "Ipsum", "Isis", "Ist", "Kluger", "Kluger Hybrid",
+    "Land Cruiser Prado", "Land Cruiser V8", "Lite Ace", "Mark II", "Mark X", "Mark X Zio",
+    "Master Ace", "Mega Cruiser", "Mirai Fuel Cell", "MR-S", "Nadia", "Noah", "Opa",
+    "Origin", "Paseo Convertible", "Passo", "Passo Sette", "Platz", "Porte", "Prado",
+    "Premio", "Prius Alpha", "Prius C", "Prius PHV", "Prius Plug-in", "Prius Prime",
+    "Prius V", "Probox", "Progres", "Qualis", "Quantum", "Raize", "Raum", "Regius",
+    "Regius Ace", "Reiz", "Rino", "Roomy", "Rush Sport", "Sai", "Scepter", "Sera",
+    "Sienna Minivan", "Sienta", "Soarer", "Soluna", "Spade", "Sparky", "Sprinter",
+    "Sprinter Carib", "Sprinter Marino", "Sprinter Trueno", "Stallion", "Starlet Glanza",
+    "Succeed", "Supra A80", "Supra A90", "Surf", "Tank", "Tarago", "Town Ace", "Tundra CrewMax",
+    "Urban Cruiser", "Vanguard", "Vellfire", "Verossa", "Vios", "Vista", "Vitz", "Voltz",
+    "Voxy", "Wigo", "Will", "Windom", "Wish", "Yaris Ativ", "Yaris GR", "Yaris Hatchback",
+    "Yaris iA", "Yaris L", "Yaris Sedan", "Yaris Verso", "Zelas"
+  ],
+  "Ford": [
+    "Aerostar", "Aspire", "Bronco", "Bronco Sport", "C-Max", "Contour", "Courier",
+    "Crown Victoria", "EcoSport", "Edge", "Escape", "Escort", "Excursion", "Expedition",
+    "Explorer", "Explorer Sport Trac", "F-100", "F-150", "F-250", "F-350", "Falcon",
+    "Festiva", "Fiesta", "Five Hundred", "Flex", "Focus", "Freestar", "Freestyle",
+    "Fusion", "Galaxie", "GT", "Ka", "Lobo", "Maverick", "Mondeo", "Mustang", "Orion",
+    "Probe", "Puma", "Ranger", "Sierra", "Taurus", "Tempo", "Thunderbird", "Torino",
+    "Transit", "Windstar", "Anglia", "Capri", "Comet", "Cortina", "Country Squire",
+    "Crestline", "Custom", "Deluxe", "Econoline", "Econovan", "Elite", "Equator",
+    "Everest", "Excursion Limited", "Expedition EL", "Expedition Max", "Explorer Limited",
+    "F-450", "F-550", "F-650", "F-750", "Fairlane", "Fairmont", "Fiesta ST", "Fiesta Titanium",
+    "Figo", "Focus RS", "Focus ST", "Focus Electric", "Focus Vignale", "Freestyle Limited",
+    "Fusion Energi", "Fusion Hybrid", "Galaxie 500", "Granada", "Gran Torino", "KA+",
+    "Laser", "LTD", "LTD Crown Victoria", "Mainline", "Meteor", "Model A", "Model T",
+    "Mondeo ST", "Mustang Boss", "Mustang Bullitt", "Mustang Cobra", "Mustang GT",
+    "Mustang Mach 1", "Mustang Shelby", "Ranchero", "Ranger FX4", "Ranger Lariat",
+    "Ranger Raptor", "Ranger STX", "Ranger Tremor", "Ranger Wildtrak", "Ranger XLT",
+    "StreetKa", "Taurus SHO", "Taurus X", "Telstar", "Territory", "Think", "Topaz",
+    "Tourneo", "Transit Connect", "Transit Courier", "Transit Custom", "Transit Jumbo",
+    "Windstar LX"
+  ],
+  "Chevrolet": [
+    "1500", "2500", "3500", "Astro", "Avalanche", "Aveo", "Bel Air", "Beretta", "Blazer",
+    "Bolt", "Camaro", "Caprice", "Captiva", "Cavalier", "Celebrity", "Chevelle",
+    "Chevette", "Chevy II", "Classic", "Cobalt", "Colorado", "Corsa", "Corvair",
+    "Cruze", "Deluxe", "Epica", "Equinox", "Express", "Fleetline", "HHR", "Impala",
+    "Kodiak", "Lacetti", "Lumina", "Malibu", "Master", "Matiz", "Meriva", "Metro",
+    "Monte Carlo", "N200", "N300", "Nova", "Onix", "Optra", "Orlando", "Prisma",
+    "S-10", "Sail", "Silverado", "Sonic", "Spark", "Spin", "SS", "SSR", "Suburban",
+    "Tahoe", "Tavera", "Tracker", "Trailblazer", "Traverse", "Uplander", "Vectra",
+    "Venture", "Volt", "Agile", "Astra", "Beat", "Blazer EV", "Bolt EUV", "Celta",
+    "Cobalt SS", "Corsa Classic", "Cruze Hatchback", "Enjoy", "Epica LT", "Grand Vitara",
+    "Groove", "Joy", "Kalos", "Lacetti Premiere", "Lova RV", "Nubira", "Omega",
+    "Optra Magnum", "Prisma Joy", "Sail Hatchback", "Silverado 1500", "Silverado 2500",
+    "Silverado 3500", "Sonic RS", "Spark GT", "Spin Activ", "Tavera Neo", "Tigra",
+    "Tracker Premier", "Trailblazer LTZ", "Traverse RS"
+  ],
+  "Volkswagen": [
+    "1500", "Amarok", "Arteon", "Atlas", "Beetle", "Bora", "CC", "Crafter", "CrossFox",
+    "Derby", "e-Golf", "Eos", "Fox", "Gol", "Golf", "ID.3", "ID.4", "ID. Buzz", "Jetta",
+    "Kombi", "Lupo", "Nivus", "Parati", "Passat", "Phaeton", "Pointer", "Polo", "Quantum",
+    "R32", "Routan", "Santana", "Saveiro", "Scirocco", "Sharan", "Suran", "T-Cross",
+    "T-Roc", "Taos", "Tiguan", "Touareg", "Touran", "Up!", "Vento", "Virtus", "Voyage"
+  ],
+  "Renault": [
+    "10", "11", "12", "18", "19", "21", "25", "4", "5", "6", "9", "Alaskan",
+    "Captur", "Clio", "Duster", "Espace", "Express", "Fluence", "Fuego", "Grand Scenic",
+    "Kadjar", "Kangoo", "Koleos", "Laguna", "Latitude", "Logan", "Master", "Megane",
+    "Modus", "Oroch", "Rodeo", "Safrane", "Sandero", "Scenic", "Stepway", "Symbol",
+    "Talisman", "Trafic", "Twingo", "Twizy", "Vel Satis", "Wind", "ZOE"
+  ],
+  "Peugeot": [
+    "1007", "104", "106", "107", "108", "2008", "201", "202", "203", "204", "205",
+    "206", "207", "208", "3008", "301", "302", "303", "304", "305", "306", "307",
+    "308", "309", "4007", "4008", "401", "402", "403", "404", "405", "406", "407",
+    "408", "5008", "504", "505", "508", "6008", "605", "607", "806", "807", "Boxer",
+    "Expert", "Hoggar", "iOn", "Partner", "RCZ"
+  ],
+  "Fiat": [
+    "1100", "124", "125", "126", "127", "128", "130", "131", "132", "147", "500",
+    "500L", "500X", "600", "850", "Albea", "Argenta", "Argo", "Bravo", "Brava",
+    "Cinquecento", "Coupe", "Cronos", "Dino", "Doblo", "Ducato", "Fiorino", "Freemont",
+    "Fullback", "Idea", "Linea", "Marea", "Mobi", "Multipla", "Palio", "Panda", "Premio",
+    "Punto", "Qubo", "Regata", "Ritmo", "Scudo", "Sedici", "Seicento", "Siena", "Stilo",
+    "Strada", "Tempra", "Tipo", "Toro", "Ulysse", "Uno", "X1/9"
+  ],
+  "Honda": [
+    "Accord", "Acty", "Amaze", "Avancier", "Brio", "City", "Civic", "Clarity", "Concerto",
+    "CR-V", "CR-X", "CR-Z", "Crosstour", "Domani", "Element", "Elysion", "FCX", "Fit",
+    "FR-V", "Freed", "Grace", "HR-V", "Insight", "Integra", "Jazz", "Lagreat", "Legend",
+    "Life", "Logo", "Mobilio", "NSX", "Odyssey", "Orthia", "Passport", "Pilot", "Prelude",
+    "Ridgeline", "S-MX", "S2000", "S660", "Shuttle", "Stepwgn", "Stream", "Torneo", "Vamos",
+    "WR-V", "Zest"
+  ],
+  "Nissan": [
+    "100NX", "200SX", "240SX", "280ZX", "300ZX", "350Z", "370Z", "Almera", "Altima",
+    "Armada", "Axxess", "Bluebird", "Cedric", "Cube", "D21", "D22", "D40", "Frontier",
+    "Fuga", "Gloria", "GT-R", "Juke", "Kicks", "King Cab", "Lafesta", "Latio", "Leaf",
+    "Liberty", "Livina", "March", "Maxima", "Micra", "Murano", "Navara", "Note", "NP200",
+    "NP300", "NV", "Pathfinder", "Patrol", "Pickup", "Pixo", "Prairie", "Primera", "Pulsar",
+    "Qashqai", "Quest", "Rogue", "Rogue Sport", "Sentra", "Serena", "Silvia", "Skyline",
+    "Stanza", "Sunny", "Teana", "Terrano", "Tiida", "Titan", "Titan XD", "Versa", "X-Trail",
+    "Xterra", "Z"
+  ],
+  "BMW": [
+    "114", "116", "118", "120", "123", "125", "128", "130", "135", "135is", "1602",
+    "1800", "2000", "2002", "315", "316", "318", "320", "323", "325", "328", "330",
+    "335", "340", "428", "430", "435", "440", "507", "600", "700", "728", "730", "735",
+    "740", "745", "750", "760", "840", "850", "ActiveHybrid 3", "ActiveHybrid 5",
+    "ActiveHybrid 7", "Alpina B3", "Alpina B5", "Alpina B6", "Alpina B7", "i3", "i8",
+    "M135", "M140", "M2", "M235", "M240", "M3", "M340", "M4", "M5", "M550", "M6",
+    "M760", "M850", "X1", "X2", "X3", "X4", "X5", "X6", "X7", "Z3", "Z4", "Z8"
+  ],
+  "Mercedes-Benz": [
+    "190", "200", "220", "230", "240", "250", "260", "280", "300", "320", "350",
+    "380", "400", "420", "450", "500", "560", "600", "A140", "A150", "A160", "A170",
+    "A180", "A190", "A200", "A220", "A250", "B150", "B160", "B170", "B180", "B200",
+    "B220", "C180", "C200", "C220", "C230", "C240", "C250", "C270", "C280", "C300",
+    "C320", "C350", "C400", "C43", "C450", "C55", "C63", "CL500", "CL55", "CL600",
+    "CL63", "CL65", "CLA180", "CLA200", "CLA220", "CLA250", "CLA35", "CLA45", "CLC160",
+    "CLC180", "CLC200", "CLC220", "CLC230", "CLC250", "CLC350", "CLK200", "CLK220",
+    "CLK230", "CLK240", "CLK280", "CLK320", "CLK350", "CLK430", "CLK500", "CLK55",
+    "CLK63", "CLS250", "CLS300", "CLS320", "CLS350", "CLS400", "CLS450", "CLS500",
+    "CLS55", "CLS63", "E180", "E200", "E220", "E230", "E240", "E250", "E260", "E270",
+    "E280", "E290", "E300", "E320", "E350", "E400", "E420", "E430", "E450", "E500",
+    "E55", "E60", "E63", "G230", "G240", "G250", "G280", "G290", "G300", "G320", "G350",
+    "G400", "G500", "G55", "G63", "G65", "GL320", "GL350", "GL400", "GL420", "GL450",
+    "GL500", "GL550", "GL63", "GLA180", "GLA200", "GLA220", "GLA250", "GLA35", "GLA45",
+    "GLB200", "GLB220", "GLB250", "GLC200", "GLC220", "GLC250", "GLC300", "GLC350",
+    "GLC400", "GLC43", "GLC450", "GLC55", "GLC63", "GLE250", "GLE300", "GLE350", "GLE400",
+    "GLE43", "GLE450", "GLE500", "GLE550", "GLE63", "GLK200", "GLK220", "GLK250", "GLK280",
+    "GLK300", "GLK320", "GLK350", "GLS350", "GLS400", "GLS450", "GLS500", "GLS550", "GLS600",
+    "GLS63", "ML230", "ML250", "ML270", "ML280", "ML300", "ML320", "ML350", "ML400", "ML420",
+    "ML430", "ML450", "ML500", "ML55", "ML63", "R280", "R300", "R320", "R350", "R500", "R63",
+    "S250", "S280", "S300", "S320", "S350", "S400", "S420", "S430", "S450", "S500", "S55",
+    "S550", "S600", "S63", "S65", "SL280", "SL300", "SL320", "SL350", "SL380", "SL400", "SL420",
+    "SL450", "SL500", "SL55", "SL60", "SL63", "SL65", "SLC180", "SLC200", "SLC220", "SLC250",
+    "SLC300", "SLC350", "SLC43", "SLK200", "SLK220", "SLK230", "SLK250", "SLK280", "SLK300",
+    "SLK320", "SLK32", "SLK350", "SLK55", "Sprinter", "V200", "V220", "V250", "V280", "V300",
+    "V320", "V350", "V400", "Viano", "Vito", "X164"
+  ],
+  "Audi": [
+    "100", "200", "50", "60", "70", "75", "80", "90", "A1", "A2", "A3", "A4", "A5",
+    "A6", "A7", "A8", "Allroad", "Cabriolet", "Coupe", "e-tron", "e-tron GT", "Q2",
+    "Q3", "Q4 e-tron", "Q5", "Q6", "Q7", "Q8", "Quattro", "R8", "RS e-tron GT",
+    "RS Q3", "RS Q5", "RS Q8", "RS2", "RS3", "RS4", "RS5", "RS6", "RS7", "S1",
+    "S2", "S3", "S4", "S5", "S6", "S7", "S8", "SQ2", "SQ5", "SQ7", "SQ8", "TT",
+    "TTS", "V8"
+  ],
+  "Jeep": [
+    "Cherokee", "CJ", "Comanche", "Commander", "Compass", "DJ", "FC", "Gladiator",
+    "Grand Cherokee", "Grand Wagoneer", "J10", "J20", "Liberty", "Patriot", "Renegade",
+    "Scrambler", "Wagoneer", "Willys", "Wrangler"
+  ],
+  "Kia": [
+    "Borrego", "Cadenza", "Carens", "Carnival", "Cerato", "Clarus", "EV6", "Forte",
+    "K3", "K5", "K7", "K900", "Magentis", "Mentor", "Mohave", "Morning", "Niro",
+    "Opirus", "Optima", "Picanto", "Pride", "Pro Ceed", "Quoris", "Ray", "Retona",
+    "Rio", "Sedona", "Seltos", "Shuma", "Sorento", "Soul", "Spectra", "Sportage",
+    "Stinger", "Telluride", "Venga"
+  ],
+  "Hyundai": [
+    "Accent", "Atos", "Azera", "Bayon", "Centennial", "Click", "Coupe", "Creta",
+    "Elantra", "Equus", "Excel", "Galloper", "Genesis", "Getz", "Grand i10", "Grandeur",
+    "H-1", "H100", "i10", "i20", "i25", "i30", "i40", "IONIQ", "IONIQ 5", "IONIQ 6",
+    "ix20", "ix35", "Kona", "Matrix", "NEXO", "Palisade", "Pony", "Santa Fe", "Santamo",
+    "Sonata", "Starex", "Staria", "Terracan", "Tiburon", "Trajet", "Tucson", "Veloster",
+    "Venue", "Veracruz", "XG"
+  ],
+  "Citroën": [
+    "2CV", "Ami", "AX", "Berlingo", "BX", "C-Crosser", "C-Elysée", "C-ZERO", "C1",
+    "C15", "C2", "C25", "C3", "C3 Aircross", "C3 Picasso", "C4", "C4 Aircross",
+    "C4 Cactus", "C4 Picasso", "C4 SpaceTourer", "C5", "C5 Aircross", "C6", "C8",
+    "DS3", "DS4", "DS5", "DS7 Crossback", "DS9", "E-Méhari", "Grand C4 Picasso",
+    "Grand C4 SpaceTourer", "Jumper", "Jumpy", "Nemo", "Saxo", "Visa", "Xantia",
+    "XM", "Xsara", "Xsara Picasso", "ZX"
+  ],
+  "Ferrari": [
+    "250 GTO", "288 GTO", "308 GTB", "328 GTB", "348", "355", "360", "430", "456",
+    "458", "488", "550", "575", "599", "612", "812", "California", "F12", "F40",
+    "F50", "F8", "FF", "GTC4Lusso", "LaFerrari", "Portofino", "Roma", "SF90"
+  ],
+  "Lamborghini": [
+    "Aventador", "Centenario", "Countach", "Diablo", "Gallardo", "Huracan", "Miura",
+    "Murcielago", "Reventon", "Sesto Elemento", "Urus", "Veneno"
+  ],
+  "Porsche": [
+    "356", "718", "911", "918", "928", "944", "968", "Boxster", "Carrera GT", "Cayenne",
+    "Cayman", "Macan", "Panamera", "Taycan"
+  ],
+  "Maserati": [
+    "222", "228", "3200 GT", "4200 GT", "Biturbo", "Coupe", "Ghibli", "GranCabrio",
+    "Gransport", "GranTurismo", "Levante", "MC12", "Quattroporte", "Shamal", "Spyder"
+  ],
+  "Jaguar": [
+    "E-Pace", "E-Type", "F-Pace", "F-Type", "I-Pace", "S-Type", "X-Type", "XE", "XF",
+    "XJ", "XJR", "XK", "XKR"
+  ],
+  "Land Rover": [
+    "Defender", "Discovery", "Discovery Sport", "Evoque", "Freelander", "Range Rover",
+    "Range Rover Sport", "Range Rover Velar"
+  ],
+  "Lexus": [
+    "CT", "ES", "GS", "GX", "HS", "IS", "LC", "LFA", "LS", "LX", "NX", "RC", "RX", "SC", "UX"
+  ],
+  "Infiniti": [
+    "EX", "FX", "G", "JX", "M", "Q", "Q30", "Q50", "Q60", "Q70", "QX", "QX30", "QX50",
+    "QX60", "QX70", "QX80"
+  ],
+  "Acura": [
+    "CL", "CSX", "EL", "ILX", "Integra", "Legend", "MDX", "NSX", "RDX", "RL", "RSX",
+    "TL", "TLX", "TSX", "ZDX"
+  ],
+  "Alfa Romeo": [
+    "145", "146", "147", "155", "156", "159", "164", "166", "1750", "2000", "2600",
+    "33", "4C", "75", "8C", "90", "Alfetta", "Brera", "Giulia", "Giulietta", "GT", "GTA",
+    "GTV", "MiTo", "Montreal", "Spider", "Sprint", "Stelvio", "Tonale"
+  ],
+  "Mitsubishi": [
+    "3000GT", "ASX", "Attrage", "Carisma", "Colt", "Eclipse", "Endeavor", "Galant",
+    "Grandis", "L200", "L300", "L400", "Lancer", "Mirage", "Montero", "Outlander",
+    "Pajero", "Raider", "Sigma", "Space Gear", "Space Runner", "Space Star", "Space Wagon"
+  ],
+  "Volvo": [
+    "240", "440", "460", "480", "740", "850", "940", "960", "C30", "C70", "S40", "S60",
+    "S70", "S80", "S90", "V40", "V50", "V60", "V70", "V90", "XC40", "XC60", "XC70", "XC90"
+  ],
+  "Subaru": [
+    "Ascent", "Baja", "BRZ", "Crosstrek", "Forester", "Impreza", "Justy", "Legacy",
+    "Levorg", "Liberty", "Outback", "SVX", "Trezia", "Tribeca", "WRX", "XV"
+  ],
+  "Mazda": [
+    "2", "3", "323", "5", "6", "626", "929", "B2000", "B2200", "B2300", "B2500", "B3000",
+    "B4000", "CX-3", "CX-30", "CX-5", "CX-7", "CX-9", "Demio", "MPV", "MX-3", "MX-5",
+    "MX-6", "Premacy", "Protege", "RX-7", "RX-8", "Tribute", "Xedos"
+  ],
+  "Suzuki": [
+    "Alto", "Baleno", "Celerio", "Ciaz", "Cultus", "Ertiga", "Grand Vitara", "Ignis",
+    "Jimny", "Kizashi", "Liana", "Maruti", "Reno", "Samurai", "Splash", "Swift",
+    "SX4", "Vitara", "Wagon R", "XL7"
+  ],
+  "Mini": [
+    "Clubman", "Cooper", "Cooper S", "Countryman", "Coupe", "Hatch", "Paceman", "Roadster"
+  ],
+  "Smart": [
+    "Brabus", "City Coupe", "Crossblade", "Forfour", "Fortwo", "Roadster"
+  ],
+  "Tesla": [
+    "Cybertruck", "Model 3", "Model S", "Model X", "Model Y", "Roadster"
+  ],
+  "Abarth": [
+    "124 Spider", "500", "500C", "595", "695", "Grande Punto", "Punto Evo"
+  ],
+  "Alpine": [
+    "A110", "A310", "A610", "Berlinette", "GTA", "V6 GT", "V6 Turbo"
+  ],
+  "BAIC": [
+    "BJ40", "BJ80", "D20", "EU5", "M60", "Senova D20", "X25", "X35", "X55"
+  ],
+  "Buick": [
+    "Century", "Electra", "Enclave", "Encore", "Envision", "LaCrosse", "LeSabre",
+    "Lucerne", "Park Avenue", "Rainier", "Regal", "Rendezvous", "Riviera", "Roadmaster"
+  ],
+  "BYD": [
+    "Atto 3", "Dolphin", "E2", "E6", "F0", "F3", "F6", "G3", "G6", "L3", "M6", "Qin", "Song", "Suri", "Tang"
+  ],
+  "Cadillac": [
+    "Allante", "ATS", "BLS", "Brougham", "CT4", "CT5", "CT6", "CTS", "DeVille",
+    "DTS", "Eldorado", "Escalade", "Fleetwood", "Seville", "SRX", "STS", "XLR", "XT4", "XT5", "XT6", "XTS"
+  ],
+  "Chery": [
+    "A1", "A3", "A5", "Arrizo 3", "Arrizo 5", "Beat", "Celer", "E5", "Fulwin",
+    "M11", "Oriental Son", "QQ", "QQ6", "S12", "Tiggo", "Tiggo 2", "Tiggo 3", "Tiggo 5", "Tiggo 7", "Tiggo 8"
+  ],
+  "Chrysler": [
+    "200", "300", "300C", "Aspen", "Cirrus", "Concorde", "Crossfire", "Grand Voyager",
+    "LeBaron", "Neon", "Pacifica", "Prowler", "PT Cruiser", "Sebring", "Town & Country", "Voyager"
+  ],
+  "Cupra": [
+    "Ateca", "Born", "Formentor", "Ibiza", "Leon"
+  ],
+  "Dacia": [
+    "1300", "1310", "1410", "Dokker", "Duster", "Jogger", "Lodgy", "Logan", "Sandero", "Spring"
+  ],
+  "Dodge": [
+    "Avenger", "Caliber", "Caravan", "Challenger", "Charger", "Colt", "Dakota", "Dart",
+    "Daytona", "Durango", "Grand Caravan", "Intrepid", "Journey", "Magnum", "Neon", "Nitro", "Ram", "Shadow", "Spirit", "Stealth", "Stratus", "Viper"
+  ],
+  "DS Automobiles": [
+    "3", "3 Crossback", "4", "5", "7 Crossback", "9"
+  ],
+  "GMC": [
+    "Acadia", "Canyon", "Envoy", "Jimmy", "Safari", "Savana", "Sierra", "Sonoma", "Suburban", "Terrain", "Yukon", "Yukon XL"
+  ],
+  "Geely": [
+    "Atlas", "Binrui", "Boyue", "Coolray", "Emgrand", "FY11", "GS", "GX7", "Haoqing", "LC", "MK", "SC7", "Tugella", "Vision"
+  ],
+  "Great Wall": [
+    "C10", "C20R", "C30", "Deer", "Florid", "H3", "H5", "H6", "Hover", "M2", "M4", "Pegasus", "Peri", "Safe", "Sing", "Socool", "Voleex", "Wingle"
+  ],
+  "Haval": [
+    "Dargo", "F5", "F7", "F7x", "H2", "H4", "H5", "H6", "H8", "H9", "Jolion", "M6"
+  ],
+  "JAC": [
+    "A5", "J2", "J3", "J4", "J5", "J6", "J7", "M1", "M3", "M5", "Refine", "S1", "S2", "S3", "S4", "S5", "Sei", "T5", "T6", "T8"
+  ],
+  "Lancia": [
+    "Beta", "Dedra", "Delta", "Flavia", "Fulvia", "Gamma", "Kappa", "Lybra", "Musa", "Phedra", "Prisma", "Stratos", "Thema", "Thesis", "Y", "Ypsilon", "Zeta"
+  ],
+  "Lincoln": [
+    "Aviator", "Blackwood", "Continental", "Corsair", "LS", "Mark LT", "Mark VIII", "MKC", "MKS", "MKT", "MKX", "MKZ", "Nautilus", "Navigator", "Town Car", "Zephyr"
+  ],
+  "Mahindra": [
+    "Armada", "Bolero", "Commander", "Genio", "Imperio", "KUV100", "Marshal", "Maxximo", "Quanto", "Rexton", "Scorpio", "Supro", "Thar", "TUV300", "Verito", "XUV300", "XUV500"
+  ],
+  "Opel": [
+    "Adam", "Agila", "Ampera", "Antara", "Astra", "Calibra", "Campo", "Cascada", "Combo", "Corsa", "Crossland X", "Frontera", "Grandland X", "Insignia", "Kadett", "Karl", "Meriva", "Mokka", "Omega", "Rekord", "Senator", "Signum", "Sintra", "Speedster", "Tigra", "Vectra", "Vivaro", "Zafira"
+  ],
+  "Ram": [
+    "1500", "2500", "3500", "Dakota", "ProMaster", "ProMaster City"
+  ],
+  "Saab": [
+    "9-2X", "9-3", "9-4X", "9-5", "9-7X", "900", "9000", "Sonett"
+  ],
+  "Seat": [
+    "Alhambra", "Altea", "Arosa", "Ateca", "Cordoba", "Exeo", "Ibiza", "Leon", "Marbella", "Mii", "Tarraco", "Toledo"
+  ],
+  "Skoda": [
+    "Citigo", "Enyaq", "Fabia", "Felicia", "Favorit", "Kamiq", "Karoq", "Kodiaq", "Octavia", "Rapid", "Roomster", "Scala", "Superb", "Yeti"
+  ],
+  "SsangYong": [
+    "Actyon", "Actyon Sports", "Chairman", "Istana", "Korando", "Kyron", "Musso", "Rexton", "Rodius", "Stavic", "Tivoli", "XLV"
+  ],
+  "Tata": [
+    "Ace", "Aria", "Bolt", "Hexa", "Indica", "Indigo", "Manza", "Nano", "Nexon", "Safari", "Sumo", "Tiago", "Tigor", "Xenon", "Zest"
+  ],
+  "Zotye": [
+    "Coupa", "E200", "Nomad", "SR9", "T300", "T500", "T600", "T700", "V10", "Z100", "Z300", "Z500", "Z560", "Z700"
+  ],
+  "Otra": ["Otro"]
+}

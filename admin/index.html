@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Brizuela Automotores</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/css-modales/modals.css">
+    <script>
+        // Check authentication before loading the page
+        if (sessionStorage.getItem('adminAuthenticated') !== 'true') {
+            window.location.href = '../admin.html';
+        } else {
+            // Check if session is still valid (24 hours)
+            const loginTime = parseInt(sessionStorage.getItem('adminLoginTime'));
+            const currentTime = Date.now();
+            const hoursDiff = (currentTime - loginTime) / (1000 * 60 * 60);
+
+            if (hoursDiff >= 24) {
+                // Session expired
+                sessionStorage.removeItem('adminAuthenticated');
+                sessionStorage.removeItem('adminLoginTime');
+                window.location.href = '../admin.html';
+            }
+        }
+
+        // Logout function
+        function logout() {
+            sessionStorage.removeItem('adminAuthenticated');
+            sessionStorage.removeItem('adminLoginTime');
+            window.location.href = '../admin.html';
+        }
+    </script>
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>Panel de Administración - Brizuela Automotores</h1>
+            <div class="header-actions">
+                <button id="addCarBtn" class="btn btn-primary">Agregar Nuevo Auto</button>
+                <button onclick="logout()" class="btn btn-secondary">Cerrar Sesión</button>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div class="table-container">
+                <table id="carsTable" class="cars-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-column="id" data-type="string">ID</th>
+                            <th class="sortable" data-column="marca" data-type="string">Marca</th>
+                            <th class="sortable" data-column="modelo" data-type="string">Modelo</th>
+                            <th class="sortable" data-column="anio" data-type="number">Año</th>
+                            <th class="sortable" data-column="precio" data-type="number">Precio</th>
+                            <th class="sortable" data-column="estado" data-type="string">Estado</th>
+                            <th class="actions-column">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="carsTableBody">
+                        <!-- Cars will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Agregar Auto Mejorado -->
+    <div id="addCarModal" class="modal">
+        <div class="modal-content modal-add-car">
+            <div class="modal-header">
+                <h2>🚗 Agregar Nuevo Vehículo</h2>
+                <button class="close" data-modal="addCarModal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <form id="addCarForm" class="car-form-grid">
+                    <!-- Columna 1: Información Básica -->
+                    <div class="form-column">
+                        <div class="column-header">Información Básica</div>
+
+                        <div class="form-group">
+                            <label for="addId">ID Automático</label>
+                            <input type="text" id="addId" name="id" readonly style="background-color: #f8f9fa; cursor: not-allowed;">
+                            <small style="color: #6c757d; font-size: 11px;">Se genera automáticamente basado en los IDs existentes</small>
+                        </div>
+
+                            <div class="form-group">
+                                <label for="addMarca">Marca</label>
+                                <select id="addMarca" name="marca" required>
+                                    <option value="">Seleccionar marca</option>
+                                    <option value="Abarth">Abarth</option>
+                                    <option value="Acura">Acura</option>
+                                    <option value="Alfa Romeo">Alfa Romeo</option>
+                                    <option value="Alpine">Alpine</option>
+                                    <option value="Audi">Audi</option>
+                                    <option value="BAIC">BAIC</option>
+                                    <option value="BMW">BMW</option>
+                                    <option value="Buick">Buick</option>
+                                    <option value="BYD">BYD</option>
+                                    <option value="Cadillac">Cadillac</option>
+                                    <option value="Chery">Chery</option>
+                                    <option value="Chevrolet">Chevrolet</option>
+                                    <option value="Chrysler">Chrysler</option>
+                                    <option value="Citroën">Citroën</option>
+                                    <option value="Cupra">Cupra</option>
+                                    <option value="Dacia">Dacia</option>
+                                    <option value="Dodge">Dodge</option>
+                                    <option value="DS Automobiles">DS Automobiles</option>
+                                    <option value="Ferrari">Ferrari</option>
+                                    <option value="Fiat">Fiat</option>
+                                    <option value="Ford">Ford</option>
+                                    <option value="GMC">GMC</option>
+                                    <option value="Geely">Geely</option>
+                                    <option value="Great Wall">Great Wall</option>
+                                    <option value="Haval">Haval</option>
+                                    <option value="Honda">Honda</option>
+                                    <option value="Hyundai">Hyundai</option>
+                                    <option value="Infiniti">Infiniti</option>
+                                    <option value="JAC">JAC</option>
+                                    <option value="Jaguar">Jaguar</option>
+                                    <option value="Jeep">Jeep</option>
+                                    <option value="Kia">Kia</option>
+                                    <option value="Lamborghini">Lamborghini</option>
+                                    <option value="Lancia">Lancia</option>
+                                    <option value="Land Rover">Land Rover</option>
+                                    <option value="Lexus">Lexus</option>
+                                    <option value="Lincoln">Lincoln</option>
+                                    <option value="Mahindra">Mahindra</option>
+                                    <option value="Maserati">Maserati</option>
+                                    <option value="Mazda">Mazda</option>
+                                    <option value="Mercedes-Benz">Mercedes-Benz</option>
+                                    <option value="Mini">Mini</option>
+                                    <option value="Mitsubishi">Mitsubishi</option>
+                                    <option value="Nissan">Nissan</option>
+                                    <option value="Opel">Opel</option>
+                                    <option value="Otra">Otra</option>
+                                    <option value="Peugeot">Peugeot</option>
+                                    <option value="Porsche">Porsche</option>
+                                    <option value="Ram">Ram</option>
+                                    <option value="Renault">Renault</option>
+                                    <option value="Saab">Saab</option>
+                                    <option value="Seat">Seat</option>
+                                    <option value="Skoda">Skoda</option>
+                                    <option value="Smart">Smart</option>
+                                    <option value="SsangYong">SsangYong</option>
+                                    <option value="Subaru">Subaru</option>
+                                    <option value="Suzuki">Suzuki</option>
+                                    <option value="Tata">Tata</option>
+                                    <option value="Tesla">Tesla</option>
+                                    <option value="Toyota">Toyota</option>
+                                    <option value="Volkswagen">Volkswagen</option>
+                                    <option value="Volvo">Volvo</option>
+                                    <option value="Zotye">Zotye</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="addModelo">Modelo</label>
+                                <select id="addModelo" name="modelo" required disabled>
+                                    <option value="">Primero selecciona una marca</option>
+                                </select>
+                            </div>
+
+                        <div class="form-group">
+                            <label for="addAnio">Año</label>
+                            <select id="addAnio" name="anio" required>
+                                <option value="">Seleccionar</option>
+                                <script>
+                                    const currentYear = new Date().getFullYear();
+                                    for (let year = currentYear; year >= 1990; year--) {
+                                        document.write(`<option value="${year}">${year}</option>`);
+                                    }
+                                </script>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Columna 2: Especificaciones Técnicas -->
+                    <div class="form-column">
+                        <div class="column-header">Especificaciones</div>
+
+                        <div class="form-group">
+                            <label for="addPrecio">Precio ($)</label>
+                            <input type="number" id="addPrecio" name="precio" placeholder="15000000" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="addKm">Kilometraje</label>
+                            <input type="number" id="addKm" name="km" placeholder="45000" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="addLargo">Largo (cm)</label>
+                            <input type="number" id="addLargo" name="Largo_cm" placeholder="4620" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="addPuertas">Puertas</label>
+                            <select id="addPuertas" name="puertas" required>
+                                <option value="">Seleccionar</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="addTransmision">Transmisión</label>
+                            <select id="addTransmision" name="transmision" required>
+                                <option value="">Seleccionar</option>
+                                <option value="Manual">Manual</option>
+                                <option value="Automático">Automático</option>
+                                <option value="CVT">CVT</option>
+                                <option value="Secuencial">Secuencial</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="addCombustible">Combustible</label>
+                            <select id="addCombustible" name="combustible" required>
+                                <option value="">Seleccionar</option>
+                                <option value="Nafta">Nafta</option>
+                                <option value="Diésel">Diésel</option>
+                                <option value="GNC">GNC</option>
+                                <option value="Eléctrico">Eléctrico</option>
+                                <option value="Híbrido">Híbrido</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Columna 3: Información Adicional e Imágenes -->
+                    <div class="form-column">
+                        <div class="column-header">Información Adicional</div>
+
+                        <div class="form-group">
+                            <label for="addTelefono">Teléfono</label>
+                            <input type="tel" id="addTelefono" name="telefono" placeholder="3511234567">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="addEstado">Estado</label>
+                            <select id="addEstado" name="estado" required>
+                                <option value="Disponible">Disponible</option>
+                                <option value="Reservado">Reservado</option>
+                                <option value="Vendido">Vendido</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="addDescripcion">Descripción</label>
+                            <textarea id="addDescripcion" name="descripcion" placeholder="Características del vehículo..." rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Imágenes</label>
+                            <input type="file" id="addImages" multiple accept="image/*" class="file-input">
+                            <div id="imagePreview" class="image-preview-compact"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="addCarModal">Cancelar</button>
+                <button type="submit" form="addCarForm" class="btn btn-primary">
+                    <span class="btn-icon">✅</span>
+                    Agregar Vehículo
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal Editar Auto - Estructura idéntica al de agregar -->
+    <div id="editCarModal" class="modal">
+        <div class="modal-content modal-edit-car">
+            <div class="modal-header">
+                <h2>✏️ Editar Vehículo</h2>
+            </div>
+
+            <div class="modal-body">
+                <form id="editCarForm" class="car-form-grid">
+                    <!-- Columna 1: Información Básica -->
+                    <div class="form-column">
+                        <div class="column-header">Información Básica</div>
+
+                        <div class="form-group">
+                            <label for="editId">ID del Vehículo</label>
+                            <input type="text" id="editId" name="id" readonly style="background-color: #f8f9fa; cursor: not-allowed;">
+                            <small style="color: #6c757d; font-size: 11px;">ID no se puede modificar</small>
+                        </div>
+
+                            <div class="form-group">
+                                <label for="editMarca">Marca</label>
+                                <select id="editMarca" name="marca" required>
+                                    <option value="">Seleccionar marca</option>
+                                    <option value="Abarth">Abarth</option>
+                                    <option value="Acura">Acura</option>
+                                    <option value="Alfa Romeo">Alfa Romeo</option>
+                                    <option value="Alpine">Alpine</option>
+                                    <option value="Audi">Audi</option>
+                                    <option value="BAIC">BAIC</option>
+                                    <option value="BMW">BMW</option>
+                                    <option value="Buick">Buick</option>
+                                    <option value="BYD">BYD</option>
+                                    <option value="Cadillac">Cadillac</option>
+                                    <option value="Chery">Chery</option>
+                                    <option value="Chevrolet">Chevrolet</option>
+                                    <option value="Chrysler">Chrysler</option>
+                                    <option value="Citroën">Citroën</option>
+                                    <option value="Cupra">Cupra</option>
+                                    <option value="Dacia">Dacia</option>
+                                    <option value="Dodge">Dodge</option>
+                                    <option value="DS Automobiles">DS Automobiles</option>
+                                    <option value="Ferrari">Ferrari</option>
+                                    <option value="Fiat">Fiat</option>
+                                    <option value="Ford">Ford</option>
+                                    <option value="GMC">GMC</option>
+                                    <option value="Geely">Geely</option>
+                                    <option value="Great Wall">Great Wall</option>
+                                    <option value="Haval">Haval</option>
+                                    <option value="Honda">Honda</option>
+                                    <option value="Hyundai">Hyundai</option>
+                                    <option value="Infiniti">Infiniti</option>
+                                    <option value="JAC">JAC</option>
+                                    <option value="Jaguar">Jaguar</option>
+                                    <option value="Jeep">Jeep</option>
+                                    <option value="Kia">Kia</option>
+                                    <option value="Lamborghini">Lamborghini</option>
+                                    <option value="Lancia">Lancia</option>
+                                    <option value="Land Rover">Land Rover</option>
+                                    <option value="Lexus">Lexus</option>
+                                    <option value="Lincoln">Lincoln</option>
+                                    <option value="Mahindra">Mahindra</option>
+                                    <option value="Maserati">Maserati</option>
+                                    <option value="Mazda">Mazda</option>
+                                    <option value="Mercedes-Benz">Mercedes-Benz</option>
+                                    <option value="Mini">Mini</option>
+                                    <option value="Mitsubishi">Mitsubishi</option>
+                                    <option value="Nissan">Nissan</option>
+                                    <option value="Opel">Opel</option>
+                                    <option value="Otra">Otra</option>
+                                    <option value="Peugeot">Peugeot</option>
+                                    <option value="Porsche">Porsche</option>
+                                    <option value="Ram">Ram</option>
+                                    <option value="Renault">Renault</option>
+                                    <option value="Saab">Saab</option>
+                                    <option value="Seat">Seat</option>
+                                    <option value="Skoda">Skoda</option>
+                                    <option value="Smart">Smart</option>
+                                    <option value="SsangYong">SsangYong</option>
+                                    <option value="Subaru">Subaru</option>
+                                    <option value="Suzuki">Suzuki</option>
+                                    <option value="Tata">Tata</option>
+                                    <option value="Tesla">Tesla</option>
+                                    <option value="Toyota">Toyota</option>
+                                    <option value="Volkswagen">Volkswagen</option>
+                                    <option value="Volvo">Volvo</option>
+                                    <option value="Zotye">Zotye</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editModelo">Modelo</label>
+                                <select id="editModelo" name="modelo" required disabled>
+                                    <option value="">Primero selecciona una marca</option>
+                                </select>
+                            </div>
+
+                        <div class="form-group">
+                            <label for="editAnio">Año</label>
+                            <select id="editAnio" name="anio" required>
+                                <option value="">Seleccionar</option>
+                                <script>
+                                    const editCurrentYear = new Date().getFullYear();
+                                    for (let year = editCurrentYear; year >= 1990; year--) {
+                                        document.write(`<option value="${year}">${year}</option>`);
+                                    }
+                                </script>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Columna 2: Especificaciones Técnicas -->
+                    <div class="form-column">
+                        <div class="column-header">Especificaciones</div>
+
+                        <div class="form-group">
+                            <label for="editPrecio">Precio ($)</label>
+                            <input type="number" id="editPrecio" name="precio" placeholder="15000000" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editKm">Kilometraje</label>
+                            <input type="number" id="editKm" name="km" placeholder="45000" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editLargo">Largo (cm)</label>
+                            <input type="number" id="editLargo" name="Largo_cm" placeholder="4620" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editPuertas">Puertas</label>
+                            <select id="editPuertas" name="puertas" required>
+                                <option value="">Seleccionar</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editTransmision">Transmisión</label>
+                            <select id="editTransmision" name="transmision" required>
+                                <option value="">Seleccionar</option>
+                                <option value="Manual">Manual</option>
+                                <option value="Automático">Automático</option>
+                                <option value="CVT">CVT</option>
+                                <option value="Secuencial">Secuencial</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editCombustible">Combustible</label>
+                            <select id="editCombustible" name="combustible" required>
+                                <option value="">Seleccionar</option>
+                                <option value="Nafta">Nafta</option>
+                                <option value="Diésel">Diésel</option>
+                                <option value="GNC">GNC</option>
+                                <option value="Eléctrico">Eléctrico</option>
+                                <option value="Híbrido">Híbrido</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Columna 3: Información Adicional e Imágenes -->
+                    <div class="form-column">
+                        <div class="column-header">Información Adicional</div>
+
+                        <div class="form-group">
+                            <label for="editTelefono">Teléfono</label>
+                            <input type="tel" id="editTelefono" name="telefono" placeholder="3511234567">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editEstado">Estado</label>
+                            <select id="editEstado" name="estado" required>
+                                <option value="Disponible">Disponible</option>
+                                <option value="Reservado">Reservado</option>
+                                <option value="Vendido">Vendido</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editDescripcion">Descripción</label>
+                            <textarea id="editDescripcion" name="descripcion" placeholder="Características del vehículo..." rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Imágenes actuales</label>
+                            <div id="currentImages" class="image-preview-compact"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Agregar nuevas imágenes</label>
+                            <input type="file" id="editImages" multiple accept="image/*" class="file-input">
+                            <div id="editImagePreview" class="image-preview-compact"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" onclick="closeModal('editCarModal')" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" form="editCarForm" class="btn btn-primary">
+                    <span class="btn-icon">💾</span>
+                    Actualizar Vehículo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Carga/Loading - Bloquea toda la interfaz -->
+    <div id="loadingModal" class="loading-modal-overlay">
+        <div class="loading-modal-content">
+            <div class="loading-spinner"></div>
+            <h3 id="loadingTitle">Procesando...</h3>
+            <p id="loadingMessage">Subiendo fotos...</p>
+            <div class="loading-progress">
+                <div id="loadingProgressBar" class="loading-progress-bar"></div>
+            </div>
+            <p class="loading-note">Por favor espera, no cierres esta ventana</p>
+        </div>
+    </div>
+
+    <div id="deleteCarModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="deleteCarModal">&times;</span>
+            <h2>Eliminar Auto</h2>
+            <p>¿Estás seguro de que quieres eliminar este auto?</p>
+            <p id="deleteCarInfo"></p>
+            <div class="modal-actions">
+                <button id="confirmDeleteBtn" class="btn btn-danger">Eliminar</button>
+                <button class="btn btn-secondary close" data-modal="deleteCarModal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Model Selector Script -->
+    <script>
+        // Variable global para almacenar los modelos de autos
+        let carModels = {};
+
+        // Función para cargar modelos desde JSON
+        async function loadCarModels() {
+            try {
+                const response = await fetch('js/car-models.json');
+                if (!response.ok) {
+                    throw new Error('Error al cargar modelos');
+                }
+                carModels = await response.json();
+                console.log('Modelos cargados desde JSON:', Object.keys(carModels).length, 'marcas');
+            } catch (error) {
+                console.error('Error cargando modelos desde JSON:', error);
+                // Fallback básico en caso de error
+                carModels = {
+                    "Otra": ["Otro"]
+                };
+            }
+        }
+
+        // Función para actualizar modelos según la marca seleccionada (para agregar)
+        function updateAddModels() {
+            const brandSelect = document.getElementById('addMarca');
+            const modelSelect = document.getElementById('addModelo');
+            const selectedBrand = brandSelect.value;
+
+            // Limpiar opciones actuales
+            modelSelect.innerHTML = '';
+
+            if (selectedBrand && carModels[selectedBrand]) {
+                // Habilitar el select de modelos
+                modelSelect.disabled = false;
+
+                // Agregar opción por defecto
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.textContent = 'Seleccionar modelo';
+                modelSelect.appendChild(defaultOption);
+
+                // Agregar modelos de la marca seleccionada
+                carModels[selectedBrand].forEach(model => {
+                    const option = document.createElement('option');
+                    option.value = model;
+                    option.textContent = model;
+                    modelSelect.appendChild(option);
+                });
+            } else {
+                // Deshabilitar si no hay marca seleccionada
+                modelSelect.disabled = true;
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = 'Primero selecciona una marca';
+                modelSelect.appendChild(option);
+            }
+        }
+
+        // Función para actualizar modelos según la marca seleccionada (para editar)
+        function updateEditModels() {
+            const brandSelect = document.getElementById('editMarca');
+            const modelSelect = document.getElementById('editModelo');
+            const selectedBrand = brandSelect.value;
+
+            // Limpiar opciones actuales
+            modelSelect.innerHTML = '';
+
+            if (selectedBrand && carModels[selectedBrand]) {
+                // Habilitar el select de modelos
+                modelSelect.disabled = false;
+
+                // Agregar opción por defecto
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.textContent = 'Seleccionar modelo';
+                modelSelect.appendChild(defaultOption);
+
+                // Agregar modelos de la marca seleccionada
+                carModels[selectedBrand].forEach(model => {
+                    const option = document.createElement('option');
+                    option.value = model;
+                    option.textContent = model;
+                    modelSelect.appendChild(option);
+                });
+            } else {
+                // Deshabilitar si no hay marca seleccionada
+                modelSelect.disabled = true;
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = 'Primero selecciona una marca';
+                modelSelect.appendChild(option);
+            }
+
+            // Limpiar el modelo seleccionado cuando se cambia la marca
+            modelSelect.value = '';
+        }
+
+        // Función para generar el siguiente ID disponible
+        async function generateNextId() {
+            try {
+                const response = await fetch('https://gammadb.ngrok.pro/api/brizuela_automotores/autos', {
+                    headers: {
+                        'x-api-key': 'key123'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Error al obtener datos');
+                }
+
+                const cars = await response.json();
+
+                // Extraer números de IDs existentes (AUTO_001 -> 1, AUTO_002 -> 2, etc.)
+                const existingNumbers = cars
+                    .map(car => car.id)
+                    .filter(id => id && id.startsWith('AUTO_'))
+                    .map(id => {
+                        const numPart = id.replace('AUTO_', '');
+                        const num = parseInt(numPart, 10);
+                        return isNaN(num) ? 0 : num;
+                    })
+                    .sort((a, b) => a - b);
+
+                // Encontrar el siguiente número disponible
+                let nextNumber = 1;
+                for (const num of existingNumbers) {
+                    if (num === nextNumber) {
+                        nextNumber++;
+                    } else if (num > nextNumber) {
+                        break; // Hay un hueco
+                    }
+                }
+
+                // Formatear como AUTO_XXX
+                const formattedId = `AUTO_${nextNumber.toString().padStart(3, '0')}`;
+
+                // Establecer en el campo
+                const idInput = document.getElementById('addId');
+                if (idInput) {
+                    idInput.value = formattedId;
+                }
+
+                return formattedId;
+            } catch (error) {
+                console.error('Error generando ID:', error);
+                // Fallback: usar un ID básico
+                const fallbackId = `AUTO_${Date.now().toString().slice(-3)}`;
+                const idInput = document.getElementById('addId');
+                if (idInput) {
+                    idInput.value = fallbackId;
+                }
+                return fallbackId;
+            }
+        }
+
+        // Función para formatear números con separadores de miles
+        function formatNumberWithDots(value) {
+            if (!value) return '';
+            // Remover cualquier caracter que no sea dígito
+            const numericValue = value.toString().replace(/\D/g, '');
+            // Agregar puntos como separadores de miles
+            return numericValue.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        // Función para formatear precio con símbolo de pesos
+        function formatPrice(value) {
+            const formatted = formatNumberWithDots(value);
+            return formatted ? `$${formatted}` : '';
+        }
+
+        // Función para formatear kilometraje
+        function formatMileage(value) {
+            const formatted = formatNumberWithDots(value);
+            return formatted ? `${formatted} km` : '';
+        }
+
+        // Configurar formateo en tiempo real para campos numéricos
+        function setupNumberFormatting() {
+            // Campo de precio
+            const priceInput = document.getElementById('addPrecio');
+            if (priceInput) {
+                // Crear un span para mostrar el valor formateado
+                const priceDisplay = document.createElement('span');
+                priceDisplay.className = 'formatted-display';
+                priceDisplay.style.cssText = `
+                    position: absolute;
+                    right: 8px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    font-size: 12px;
+                    color: #666;
+                    pointer-events: none;
+                    background: white;
+                    padding: 2px 4px;
+                `;
+
+                // Hacer el input relativo para posicionar el span
+                priceInput.style.position = 'relative';
+                priceInput.parentElement.style.position = 'relative';
+                priceInput.parentElement.appendChild(priceDisplay);
+
+                // Evento para actualizar el display formateado
+                priceInput.addEventListener('input', function(e) {
+                    const rawValue = e.target.value.replace(/\D/g, '');
+                    priceDisplay.textContent = rawValue ? formatPrice(rawValue) : '';
+
+                    // Actualizar el valor real del input (sin formato)
+                    e.target.dataset.rawValue = rawValue;
+                });
+
+                // Al enviar el formulario, usar el valor sin formato
+                const form = document.getElementById('addCarForm');
+                if (form) {
+                    form.addEventListener('submit', function() {
+                        if (priceInput.dataset.rawValue) {
+                            priceInput.value = priceInput.dataset.rawValue;
+                        }
+                    });
+                }
+            }
+
+            // Campo de kilometraje
+            const mileageInput = document.getElementById('addKm');
+            if (mileageInput) {
+                // Crear un span para mostrar el valor formateado
+                const mileageDisplay = document.createElement('span');
+                mileageDisplay.className = 'formatted-display';
+                mileageDisplay.style.cssText = `
+                    position: absolute;
+                    right: 8px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    font-size: 12px;
+                    color: #666;
+                    pointer-events: none;
+                    background: white;
+                    padding: 2px 4px;
+                `;
+
+                // Hacer el input relativo para posicionar el span
+                mileageInput.style.position = 'relative';
+                mileageInput.parentElement.style.position = 'relative';
+                mileageInput.parentElement.appendChild(mileageDisplay);
+
+                // Evento para actualizar el display formateado
+                mileageInput.addEventListener('input', function(e) {
+                    const rawValue = e.target.value.replace(/\D/g, '');
+                    mileageDisplay.textContent = rawValue ? formatMileage(rawValue) : '';
+
+                    // Actualizar el valor real del input (sin formato)
+                    e.target.dataset.rawValue = rawValue;
+                });
+
+                // Al enviar el formulario, usar el valor sin formato
+                const form = document.getElementById('addCarForm');
+                if (form) {
+                    form.addEventListener('submit', function() {
+                        if (mileageInput.dataset.rawValue) {
+                            mileageInput.value = mileageInput.dataset.rawValue;
+                        }
+                    });
+                }
+            }
+        }
+
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Primero cargar los modelos desde JSON
+            await loadCarModels();
+
+            // Luego configurar los event listeners
+            const addBrandSelect = document.getElementById('addMarca');
+            if (addBrandSelect) {
+                addBrandSelect.addEventListener('change', updateAddModels);
+            }
+
+            const editBrandSelect = document.getElementById('editMarca');
+            if (editBrandSelect) {
+                editBrandSelect.addEventListener('change', updateEditModels);
+            }
+
+            // Configurar formateo de números
+            setupNumberFormatting();
+
+            // Configurar el botón para abrir el modal y generar ID
+            const addCarBtn = document.getElementById('addCarBtn');
+            if (addCarBtn) {
+                addCarBtn.addEventListener('click', function() {
+                    // Generar ID automáticamente cuando se abre el modal
+                    generateNextId();
+                });
+            }
+        });
+    </script>
+
+    <script src="js/js-database/js-functions/api.js"></script>
+    <script src="js/js-database/js-functions/modals.js"></script>
+    <script src="js/js-database/js-functions/upload.js"></script>
+    <script src="js/js-database/js-animations/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+ESTRUCTURA DEL PROYECTO BRIZUELA AUTOMOTORES
+===============================================
+
+/
+├── index.html                    # Página principal del catálogo
+├── admin.html                    # Login del panel admin
+├── admin-panel.html             # Panel de administración completo
+├── README.md                     # Documentación del proyecto
+├── package.json                  # Configuración de Node.js
+├── ngrok.exe                    # Herramienta de tunneling
+├── estructura_proyecto.txt      # Archivo de estructura del proyecto
+├── RESUMEN_TRABAJO_DIA.txt      # Resumen del trabajo diario
+│
+├── assets/                      # Recursos estáticos
+│   ├── forma.png
+│   ├── logo.png
+│   ├── logosinfondo.png
+│   ├── portada.png
+│   ├── portada2.png
+│   ├── vendedores.png
+│   └── video.mp4
+│
+├── css/                         # Hojas de estilo
+│   ├── admin.css                # Estilos del panel admin
+│   ├── cards.css                # Estilos de tarjetas de autos
+│   ├── carrito.css              # Estilos del carrito
+│   ├── main.css                 # Estilos principales
+│   ├── modals.css               # Estilos de modales
+│   └── responsive.css           # Estilos responsive
+│
+├── js/                          # JavaScript del frontend
+│   ├── actions/                 # Acciones API
+│   │   └── vehicleActions.js    # API para gestión de vehículos
+│   │
+│   ├── admin/                   # Módulos del panel admin
+│   │   ├── table.js             # UNICO JS: Login + tabla admin completa
+│   │   ├── adminAuth.js         # Autenticación admin (no implementado)
+│   │   ├── adminFotos.js        # Subida de fotos (no implementado)
+│   │   └── data/                # Datos estáticos para formularios admin
+│   │       ├── marcas.json      # Lista de marcas disponibles
+│   │       └── modelos.json     # Modelos organizados por marca
+│   │
+│   └── page/                    # Lógica específica de páginas
+│       ├── animations.js        # Animaciones de la página principal
+│       ├── carrito.js           # Lógica del carrito de comparación
+│       ├── catalog.js           # Lógica del catálogo de autos
+│       ├── config.js            # Configuración general del sitio
+│       ├── main.js              # Punto de entrada de la página principal
+│       ├── modalDetalle.js      # Modal de detalles de auto
+│       └── whatsapp.js          # Integración con WhatsApp
+
+NOTAS:
+- Proyecto híbrido: Frontend vanilla JS + Backend API (n8n + SQLite)
+- Arquitectura: Página estática con panel admin dinámico
+- Base de datos externa: API REST via ngrok tunnel
+- Los archivos JSON en js/data/ se usan solo para los formularios del admin
+- Responsive design para móviles y desktop
+- Sin node_modules incluidos en esta estructura
