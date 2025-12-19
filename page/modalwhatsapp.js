@@ -3,6 +3,11 @@ function abrirWhatsApp() {
     document.getElementById('modal-whatsapp').style.display = 'block';
 }
 
+// Función para cerrar modal de WhatsApp
+function cerrarModalWhatsApp() {
+    document.getElementById('modal-whatsapp').style.display = 'none';
+}
+
 // Lógica de WhatsApp
 document.addEventListener('DOMContentLoaded', () => {
     const modalWhatsapp = document.getElementById('modal-whatsapp');

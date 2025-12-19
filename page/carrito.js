@@ -499,6 +499,9 @@ function mostrarModalWhatsAppCarrito() {
                         </svg>
                         Enviar por WhatsApp
                     </button>
+                    <button class="btn btn-secondary" onclick="cerrarModalWhatsAppCarrito()" style="margin-top: 10px; width: 100%;">
+                        Cancelar
+                    </button>
                 </div>
             </div>
         </div>
